@@ -1,0 +1,16 @@
+{
+  "name": "뉴스 레이더",
+  "short_name": "뉴스 레이더",
+  "description": "오늘 꼭 알아야 할 뉴스를 분야별로 모아 보는 개인용 뉴스 화면",
+  "lang": "ko",
+  "start_url": "../",
+  "scope": "../",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#111318",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
