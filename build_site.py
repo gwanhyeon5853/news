@@ -116,7 +116,7 @@ def main():
             f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
                     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                     "  <url><loc>%s/</loc><lastmod>%s</lastmod><changefreq>hourly</changefreq></url>\n"
-                    "</urlset>\n" % (site, lastmod))
+                    "</urlset>\n" % (site.replace("http://", "https://", 1), lastmod))  # 늘 https 주소로
     data_dir = os.path.join(out, "data")
     os.makedirs(data_dir)
 
