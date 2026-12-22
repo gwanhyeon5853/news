@@ -6,7 +6,7 @@
 - **사이트**: <https://gwanhyeon.kr/news/> — GitHub가 15분마다 뉴스를 새로 모아 올립니다. 휴대폰에서도 됩니다.
 - **내 컴퓨터 앱**: `뉴스보기.command` 더블클릭 — 5분마다 새로 모으고, AI 해설·질문·네이버 검색 탭까지 쓸 수 있습니다.
 
-검색엔진에는 나오지 않게 해 두었습니다(`noindex`). 주소창에 `gwanhyeon.kr/news`를 치거나 즐겨찾기·홈 화면에 추가해서 들어가세요.
+주소창에 `gwanhyeon.kr/news`를 치면 바로 들어갑니다. 구글 검색에도 나오도록 열어 두었습니다(검색 결과에 실제로 뜨기까지는 며칠~몇 주 걸리고, [Google Search Console](https://search.google.com/search-console)에 `https://gwanhyeon.kr/news/sitemap.xml`을 등록하면 빨라집니다).
 
 ## 화면
 

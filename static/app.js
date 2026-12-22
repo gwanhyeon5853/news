@@ -6,6 +6,7 @@
  */
 
 /* ───────────────────────── 기본 도우미 ───────────────────────── */
+const BASE_TITLE = document.title; // 검색 결과에 보이는 제목 (index.html의 <title>)
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => Array.from(el.querySelectorAll(sel));
 const API_HEADERS = { 'Content-Type': 'application/json', 'X-Requested-With': 'newsradar' };
@@ -207,7 +208,7 @@ async function loadNews({ full = false } = {}) {
     visibleNew.forEach((it) => state.fresh.add(it.id));
     if (document.hidden && visibleNew.length) {
       state.unseenWhileHidden += visibleNew.length;
-      document.title = `(${state.unseenWhileHidden}) 뉴스 레이더`;
+      document.title = `(${state.unseenWhileHidden}) ${BASE_TITLE}`;
     }
     notifyBreaking(visibleNew);
   }
@@ -1418,7 +1419,7 @@ function bindEvents() {
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { writeLS('nr.lastVisit', String(nowSec())); return; }
     state.unseenWhileHidden = 0;
-    document.title = '뉴스 레이더';
+    document.title = BASE_TITLE;
     if (state.loaded) (state.mode === 'server' ? pollServer() : checkSite()); // 다시 보면 바로 확인
   });
   window.addEventListener('pagehide', () => writeLS('nr.lastVisit', String(nowSec())));

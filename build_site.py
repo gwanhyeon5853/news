@@ -110,6 +110,13 @@ def main():
     shutil.copytree(STATIC, os.path.join(out, "static"), ignore=shutil.ignore_patterns("index.html", ".*"))
     shutil.copy(os.path.join(STATIC, "index.html"), os.path.join(out, "index.html"))
     open(os.path.join(out, ".nojekyll"), "w").close()
+    if site:  # 구글이 찾아오도록 사이트맵 (Search Console에 sitemap.xml 주소를 등록)
+        lastmod = datetime.now(news.KST).strftime("%Y-%m-%dT%H:%M:%S+09:00")
+        with open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8") as f:
+            f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
+                    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                    "  <url><loc>%s/</loc><lastmod>%s</lastmod><changefreq>hourly</changefreq></url>\n"
+                    "</urlset>\n" % (site, lastmod))
     data_dir = os.path.join(out, "data")
     os.makedirs(data_dir)
 
