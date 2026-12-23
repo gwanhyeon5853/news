@@ -286,7 +286,7 @@ async function manualRefresh() {
     const m = await fetchMeta();
     if (m && (m.brief_at || 0) !== ((state.brief && state.brief.at) || 0)) await loadBrief(!!m.brief_at);
     btn.classList.remove('on');
-    toast(state.updatedAt !== prev ? '최신 뉴스로 바꿨어요' : '지금이 최신이에요 · 뉴스는 약 15분마다 자동으로 모여요');
+    toast(state.updatedAt !== prev ? '최신 뉴스로 바꿨어요' : '지금이 최신이에요 · 뉴스는 보통 30분~1시간마다 자동으로 모여요');
     return;
   }
   state.refreshing = true;

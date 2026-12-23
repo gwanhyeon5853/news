@@ -3,7 +3,7 @@
 오늘 꼭 알아야 할 뉴스(정치·경제·생활·사회·세계, 증시·기업)를 분야별로 모아 보여 주는 **개인용 뉴스 화면**입니다.
 검색할 필요 없이 들어가자마자 정리된 뉴스를 보고, 제목을 누르면 언론사 기사 원문으로 갑니다.
 
-- **사이트**: <https://gwanhyeon.kr/news/> — GitHub가 15분마다 뉴스를 새로 모아 올립니다. 휴대폰에서도 됩니다.
+- **사이트**: <https://gwanhyeon.kr/news/> — GitHub가 자동으로 뉴스를 새로 모아 올립니다(보통 30분~1시간마다). 휴대폰에서도 됩니다.
 - **내 컴퓨터 앱**: `뉴스보기.command` 더블클릭 — 5분마다 새로 모으고, AI 해설·질문·네이버 검색 탭까지 쓸 수 있습니다.
 
 주소창에 `gwanhyeon.kr/news`를 치면 바로 들어갑니다. 구글 검색에도 나오도록 열어 두었습니다(검색 결과에 실제로 뜨기까지는 며칠~몇 주 걸리고, [Google Search Console](https://search.google.com/search-console)에 `https://gwanhyeon.kr/news/sitemap.xml`을 등록하면 빨라집니다).
@@ -34,7 +34,7 @@
 
 ## 사이트 운영 (GitHub)
 
-`.github/workflows/news.yml`이 GitHub Actions에서 15분마다 `build_site.py`를 실행해 GitHub Pages에 올립니다.
+`.github/workflows/news.yml`이 GitHub Actions에서 `build_site.py`를 실행해 GitHub Pages에 올립니다. 15분마다 실행되게 예약했지만, GitHub가 붐비면 예약 실행을 늦추거나 건너뛰어서 실제로는 보통 30분~1시간 간격입니다. 올리기 단계에서 GitHub 일시 오류가 나면 30초 뒤 한 번 더 시도합니다.
 
 - 직접 돌리기: 저장소 → **Actions** → *뉴스 모으기 · 사이트 배포* → **Run workflow**
 - 화면 위쪽에 `⚠ 자동 수집이 N시간째 멈춤`이 보이면 Actions 탭에서 워크플로가 꺼졌는지(Enable workflow) 확인하세요.
@@ -73,7 +73,7 @@
 | `build_site.py` | 사이트(GitHub Pages)용 파일 만들기 |
 | `server.py`, `config.py` | 내 컴퓨터 앱 서버와 설정 저장 |
 | `static/` | 화면 (HTML · CSS · JS) |
-| `.github/workflows/news.yml` | 15분마다 모아서 사이트에 올리기 |
+| `.github/workflows/news.yml` | 자동으로 모아서 사이트에 올리기 |
 | `안내_API와_약관.md` | AI API 쓰는 법, 요금, 약관·개발 주의사항 정리 |
 
 Python 3.9 이상, 표준 라이브러리 + `anthropic`, `certifi`(`requirements.txt`).

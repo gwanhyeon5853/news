@@ -1,4 +1,4 @@
-"""뉴스 레이더 사이트(GitHub Pages)용 파일을 만듭니다. GitHub Actions가 15분마다 실행합니다.
+"""뉴스 레이더 사이트(GitHub Pages)용 파일을 만듭니다. GitHub Actions가 자동으로 실행합니다(15분마다 예약, 실제로는 보통 30분~1시간 간격).
 
     python build_site.py --out _site --site-url https://내도메인/news
 

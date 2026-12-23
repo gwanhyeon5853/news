@@ -1,5 +1,6 @@
 # 뉴스를 모아 GitHub Pages 사이트로 올립니다.
-# - 15분마다 자동 실행 (정각은 GitHub가 붐벼서 7분·22분·37분·52분에)
+# - 15분마다 자동 실행을 요청 (정각은 GitHub가 붐벼서 7분·22분·37분·52분에)
+#   GitHub가 붐비면 예약 실행을 늦추거나 건너뛰어서, 실제로는 보통 30분~1시간 간격으로 돕니다
 # - 코드를 main에 올릴 때마다 실행
 # - Actions 탭 → "뉴스 모으기 · 사이트 배포" → Run workflow 로 직접 실행 (AI 브리핑을 지금 새로 만들 수도 있음)
 name: 뉴스 모으기 · 사이트 배포
@@ -32,7 +33,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
 
@@ -59,12 +60,23 @@ jobs:
         with:
           path: _site
 
+      # GitHub 쪽 일시 오류("No artifacts named github-pages were found")가 가끔 나서, 실패하면 30초 뒤 한 번 더 올림
       - name: 사이트 올리기
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: 잠깐 기다렸다가
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+
+      - name: 사이트 다시 올리기
+        id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5
 
       - name: 예약 실행 유지 (하루 한 번)
-        if: github.event_name == 'schedule'
+        if: always() && github.event_name == 'schedule'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
